@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "model-quantization-onnx-bench"
+version = "0.1.0"
+description = "PyTorch INT8/INT4 weight quantization (per-channel & group-wise bit-packing), SQNR/drift diagnostics, ONNX Runtime parity, and latency benchmarking toolkit."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Krishna Bairagi", email = "krishnabairagi2001@gmail.com" }]
+requires-python = ">=3.11"
+keywords = [
+    "quantization",
+    "model-compression",
+    "pytorch",
+    "onnx",
+    "onnxruntime",
+    "int4",
+    "int8",
+    "inference-optimization",
+    "machine-learning",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pydantic>=2.5",
+    "torch>=2.1",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "onnxscript>=0.1",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+quant-bench = "quant_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quant_bench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
